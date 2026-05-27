@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" role="img" aria-label="Escudo del Dragón del Dividendo">
+  <defs>
+    <linearGradient id="g" x1="32" y1="20" x2="128" y2="140" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#22C55E"/>
+      <stop offset="1" stop-color="#D7B76A"/>
+    </linearGradient>
+  </defs>
+  <rect width="160" height="160" rx="28" fill="#0B1710"/>
+  <path d="M80 18l54 22v38c0 34-20 58-54 72-34-14-54-38-54-72V40l54-22z" fill="#101F16" stroke="url(#g)" stroke-width="5"/>
+  <path d="M52 95c18 3 34-1 47-13 8-7 12-16 12-28 9 6 15 15 17 27-6-4-13-5-20-3 10 7 15 18 16 34-7-9-17-14-30-14-15 0-27 6-42-3z" fill="url(#g)"/>
+  <path d="M58 58c15-13 33-18 56-15-10 4-18 10-23 19-8-6-19-7-33-4z" fill="#E6F8EA"/>
+  <path d="M64 111h12V84h11v27h12V72H64v39z" fill="#07110C"/>
+  <path d="M54 121h52" stroke="#22C55E" stroke-width="6" stroke-linecap="round"/>
+</svg>

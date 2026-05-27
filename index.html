@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>El Dragón del Dividendo</title>
+    <meta name="description" content="Juego educativo sobre inversión por dividendos y libertad financiera.">
+    <link rel="stylesheet" href="style.css">
+  </head>
+  <body>
+    <header class="app-header">
+      <img class="brand-mark" src="assets/dragon-crest.svg" alt="" aria-hidden="true">
+      <div class="brand-copy">
+        <p class="eyebrow">Simulador educativo premium</p>
+        <h1>El Dragón del Dividendo</h1>
+        <p class="subtitle">Camino a la Libertad Financiera</p>
+      </div>
+      <div class="header-actions">
+        <button class="btn btn-primary" id="advanceMonthBtn">Pasar 1 mes</button>
+        <button class="btn" id="advanceYearBtn">Pasar 1 año</button>
+      </div>
+    </header>
+
+    <main class="app-shell">
+      <nav class="tabs" aria-label="Secciones del juego">
+        <button class="tab active" data-tab="summary">Resumen</button>
+        <button class="tab" data-tab="market">Mercado</button>
+        <button class="tab" data-tab="portfolio">Cartera</button>
+        <button class="tab" data-tab="education">Educación</button>
+        <button class="tab" data-tab="history">Historial</button>
+        <button class="tab" data-tab="settings">Configuración</button>
+      </nav>
+
+      <section id="summary" class="tab-panel active">
+        <div class="hero-grid">
+          <article class="panel progress-panel">
+            <div class="panel-heading">
+              <p class="eyebrow">Objetivo principal</p>
+              <h2>Libertad financiera</h2>
+            </div>
+            <div class="freedom-number" id="freedomNumber">0,00 € / mes</div>
+            <div class="progress-track">
+              <div class="progress-fill" id="progressFill"></div>
+            </div>
+            <p class="muted" id="progressText">Progreso: 0%</p>
+            <p class="dragon-advice" id="dragonAdvice"></p>
+            <p class="last-event" id="lastEvent"></p>
+          </article>
+
+          <article class="panel">
+            <div class="panel-heading">
+              <p class="eyebrow">Acciones rápidas</p>
+              <h2>Gestión mensual</h2>
+            </div>
+            <div class="action-grid">
+              <button class="btn btn-primary" id="buyShortcutBtn">Comprar acciones</button>
+              <button class="btn" id="sellShortcutBtn">Vender acciones</button>
+              <button class="btn" id="reinvestNowBtn">Reinvertir dividendos</button>
+              <button class="btn" id="toggleAutoReinvestBtn">Auto reinversión</button>
+              <button class="btn" id="learnShortcutBtn">Mejorar conocimiento</button>
+              <button class="btn" id="reduceExpensesBtn">Reducir gastos</button>
+              <button class="btn" id="portfolioShortcutBtn">Ver cartera</button>
+              <button class="btn" id="marketShortcutBtn">Ver mercado</button>
+              <button class="btn" id="historyShortcutBtn">Ver historial</button>
+              <button class="btn" id="saveBtn">Guardar partida</button>
+              <button class="btn" id="loadBtn">Cargar partida</button>
+              <button class="btn btn-danger" id="resetBtn">Reiniciar</button>
+            </div>
+            <p class="helper" id="autoReinvestHelp"></p>
+          </article>
+        </div>
+
+        <div class="stats-grid" id="statsGrid"></div>
+        <div class="warning-grid" id="warningGrid"></div>
+        <div class="achievement-strip" id="achievementStrip"></div>
+      </section>
+
+      <section id="market" class="tab-panel">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Empresas ficticias</p>
+            <h2>Mercado</h2>
+          </div>
+          <p class="muted">Compra empresas defensivas, de crecimiento o de alto dividendo con cuidado.</p>
+        </div>
+        <div class="cards-grid" id="marketGrid"></div>
+      </section>
+
+      <section id="portfolio" class="tab-panel">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Tus posiciones</p>
+            <h2>Cartera</h2>
+          </div>
+          <p class="muted">La venta no aplica impuestos en esta versión, pero el código deja espacio para añadirlos.</p>
+        </div>
+        <div class="cards-grid" id="portfolioGrid"></div>
+      </section>
+
+      <section id="education" class="tab-panel">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Diccionario del inversor</p>
+            <h2>Educación</h2>
+          </div>
+          <p class="muted">Conceptos breves para entender qué ocurre en la simulación.</p>
+        </div>
+        <div class="education-actions" id="educationActions"></div>
+        <div class="cards-grid education-grid" id="educationGrid"></div>
+      </section>
+
+      <section id="history" class="tab-panel">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Registro</p>
+            <h2>Historial</h2>
+          </div>
+          <p class="muted">Los eventos más recientes aparecen arriba.</p>
+        </div>
+        <div class="history-list" id="historyList"></div>
+      </section>
+
+      <section id="settings" class="tab-panel">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Ajustes</p>
+            <h2>Configuración</h2>
+          </div>
+          <p class="muted">Cambia el objetivo, ingresos, gastos, impuestos y frecuencia de eventos.</p>
+        </div>
+        <form class="settings-form" id="settingsForm">
+          <label>Objetivo neto mensual (€)<input id="goalInput" type="number" min="100" step="50"></label>
+          <label>Sueldo mensual (€)<input id="salaryInput" type="number" min="0" step="50"></label>
+          <label>Gastos mensuales (€)<input id="expensesInput" type="number" min="0" step="50"></label>
+          <label>Retención fiscal dividendos (%)<input id="taxInput" type="number" min="0" max="60" step="1"></label>
+          <label>Velocidad de eventos
+            <select id="eventSpeedInput">
+              <option value="low">Baja</option>
+              <option value="normal">Normal</option>
+              <option value="high">Alta</option>
+            </select>
+          </label>
+          <label class="checkbox-row"><input id="autoReinvestInput" type="checkbox"> Reinversión automática</label>
+          <button class="btn btn-primary" type="submit">Aplicar configuración</button>
+        </form>
+      </section>
+    </main>
+
+    <div class="toast-stack" id="toastStack" aria-live="polite"></div>
+
+    <footer class="disclaimer">
+      Este juego es una simulación educativa. No es asesoramiento financiero. Las empresas son ficticias y los resultados no garantizan rentabilidades reales.
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>
